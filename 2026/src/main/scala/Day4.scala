@@ -1,20 +1,21 @@
 object Day4 extends MultiPuzzle[Int, Int] {
 
   override def part1(input: Iterator[String]): Int = {
-    input.map { s =>
-      (1 until s.size).find( i => testN(s, i)).getOrElse(s.size)
-    }.sum
-  }
-
-  def testN(s: String, n: Int) = {
-    (0 until n).forall( i => (i until s.size by n).map(s(_)).filter(_ != '?').distinct.size <= 1)
+    input.map(smallestPeriod).sum
   }
 
   override def part2(input: Iterator[String]): Int = {
-    val input2= input.mkString
-    (1 until input2.size).find(i => testN(input2, i)).getOrElse(input2.size)
+    smallestPeriod(input.mkString)
   }
-}
 
-// [day=4] (t=16ms) 8122
-// [day=4] (t=385063ms) 1902 = 6min
+  private def smallestPeriod(sequence: String): Int =
+    (1 to sequence.length)
+      .find(isValidPeriod(sequence, _))
+      .getOrElse(sequence.length)
+
+  /** True if `sequence` is consistent with a block of length `period` repeated, where `?` matches anything. */
+  private def isValidPeriod(s: String, period: Int) : Boolean= {
+    (0 until period).forall(i => (i until s.size by period).map(s(_)).filter(_ != '?').distinct.size <= 1)
+  }
+
+}

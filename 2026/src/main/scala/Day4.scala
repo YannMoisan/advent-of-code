@@ -7,7 +7,7 @@ object Day4 extends MultiPuzzle[Int, Int] {
   }
 
   def testN(s: String, n: Int) = {
-    (0 until n).map( i => s.indices.filter(_ % n == i).map(s(_)).filter(_ != '?').distinct.size <= 1).reduce(_ && _)
+    (0 until n).map( i => (i until s.size by n).map(s(_)).filter(_ != '?').distinct.size <= 1).reduce(_ && _)
   }
 
   override def part2(input: Iterator[String]): Int = {
